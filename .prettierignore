@@ -8,6 +8,7 @@
 !/.github
 !tsconfig.json
 !astro.config.ts
+!copy-pagefind.mjs
 !.prettierrc.mjs
 !package.json
 !.prettierrc

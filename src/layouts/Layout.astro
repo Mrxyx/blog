@@ -5,6 +5,8 @@ import { resolveDefaultOgImagePath } from "@/utils/resolveDefaultOgImagePath";
 import { getAssetPath } from "@/utils/withBase";
 import config from "@/config";
 import "@/styles/global.css";
+import CustomHead from "@/custom/Head.astro";
+import CustomBodyEnd from "@/custom/BodyEnd.astro";
 
 type Props = {
   title?: string;
@@ -32,7 +34,7 @@ const rssHref = getAssetPath("rss.xml");
 <html
   dir={site.dir ?? "ltr"}
   lang={Astro.currentLocale ?? site.lang}
-  class="overflow-y-scroll scroll-smooth"
+  class="overflow-y-scroll motion-safe:scroll-smooth"
 >
   <head>
     <meta charset="UTF-8" />
@@ -44,7 +46,7 @@ const rssHref = getAssetPath("rss.xml");
     <!-- Font -->
     <Font
       cssVariable="--font-google-sans-code"
-      preload={[{ subset: "latin", weight: 400, style: "normal" }]}
+      preload={[{ weight: 400, style: "normal" }]}
     />
 
     <!-- Primary meta -->
@@ -117,6 +119,7 @@ const rssHref = getAssetPath("rss.xml");
     </script>
 
     <ClientRouter />
+    <CustomHead {title} {description} />
   </head>
   <body
     class="flex min-h-svh flex-col bg-background font-app text-foreground selection:bg-accent/75 selection:text-accent-foreground"
@@ -125,5 +128,6 @@ const rssHref = getAssetPath("rss.xml");
     <script>
       import "@/scripts/theme";
     </script>
+    <CustomBodyEnd />
   </body>
 </html>

@@ -101,12 +101,17 @@ test("preserves existing date and URL when a published title changes", async t =
   const f = await fixture(t);
   await f.note("Notes/note.md", "初稿", { slug: "old-url" });
   await applyPlan(await f.plan());
-  await f.note("Notes/note.md", "修改", { date: undefined, title: "新标题" });
+  await f.note("Notes/note.md", "修改", {
+    date: undefined,
+    title: "新标题",
+    hideToc: true,
+  });
   const plan = await f.plan();
   const data = matter(plan.posts.get("note.md").toString()).data;
   assert.equal(data.slug, "old-url");
   assert.equal(data.pubDatetime.toISOString(), "2026-10-03T00:00:00.000Z");
   assert.equal(data.title, "新标题");
+  assert.equal(data.hideToc, true);
 });
 
 test("second sync is identical; unpublish removes managed images only", async t => {
@@ -192,6 +197,7 @@ test("invalid metadata and YAML fail before writes", async t => {
     { date: "2026-02-30" },
     { tags: "tag" },
     { featured: "false" },
+    { hideToc: "true" },
     { slug: "../unsafe" },
     { title: "" },
   ]) {

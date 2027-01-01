@@ -10,7 +10,7 @@ const PROJECT_ROOT = fileURLToPath(new URL("..", import.meta.url));
 const DEFAULT_OBSIDIAN_ROOT =
   "/Users/mrx/Library/CloudStorage/Dropbox/OneDrive/Mrx";
 const SOURCE_DIRS = ["Notes", "Daily", "Inbox"];
-const MANIFEST = ".obsidian-sync.json";
+export const MANIFEST = ".obsidian-sync.json";
 export const POSTS_DIRECTORY = "src/content/posts";
 
 function parseFrontmatter(text) {
@@ -125,10 +125,11 @@ function metadata(note, existing) {
     !Array.isArray(tags) ||
     tags.some(tag => typeof tag !== "string") ||
     typeof featured !== "boolean" ||
+    (data.hideToc !== undefined && typeof data.hideToc !== "boolean") ||
     (data.description != null && typeof data.description !== "string")
   ) {
     throw new Error(
-      "[" + file + "] 请检查 author、tags、featured、description 类型"
+      "[" + file + "] 请检查 author、tags、featured、hideToc、description 类型"
     );
   }
   return {
@@ -138,6 +139,7 @@ function metadata(note, existing) {
     description: data.description,
     tags,
     featured,
+    ...(data.hideToc !== undefined && { hideToc: data.hideToc }),
     draft: false,
     slug,
   };
